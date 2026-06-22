@@ -1,0 +1,43 @@
+[package]
+name = "async-executor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[features]
+default = []
+example-tokio = ["dep:tokio"]
+example-monoio = ["dep:monoio"]
+example-async-std = ["dep:async-std"]
+example-smol = ["dep:smol"]
+example-glommio = ["dep:glommio"]
+
+[dependencies]
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "time"], optional = true }
+monoio = { version = "0.2", optional = true }
+async-std = { version = "1", features = ["attributes"], optional = true }
+smol = { version = "2", optional = true }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+glommio = { version = "0.9", optional = true }
+
+[[example]]
+name = "tokio_local"
+required-features = ["example-tokio"]
+
+[[example]]
+name = "monoio_local_echo"
+required-features = ["example-monoio"]
+
+[[example]]
+name = "async_std_timeout_fs"
+required-features = ["example-async-std"]
+
+[[example]]
+name = "smol_local"
+required-features = ["example-smol"]
+
+[[example]]
+name = "glommio_local"
+required-features = ["example-glommio"]
