@@ -1,0 +1,16 @@
+{
+  "lspServers": {
+    "rust": {
+      "command": "rust-analyzer",
+      "fileExtensions": {
+        ".rs": "rust"
+      },
+      "initializationOptions": {
+        "checkOnSave": true,
+        "check": {
+          "command": "clippy"
+        }
+      }
+    }
+  }
+}
